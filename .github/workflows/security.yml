@@ -54,11 +54,17 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
 
       - name: Build Android project for CodeQL
         run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          if [ -f ./gradlew ]; then
+            chmod +x gradlew
+            ./gradlew assembleDebug --no-daemon
+          else
+            gradle assembleDebug --no-daemon
+          fi
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v3
